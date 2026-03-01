@@ -30,5 +30,8 @@ find_package(OpenGL REQUIRED)
 target_link_libraries(imgui PUBLIC glfw ${OPENGL_gl_LIBRARY})
 
 # Your app
-add_executable(FileExplorer "src/main.cpp")
+file(GLOB_RECURSE SOURCES "src/*.cpp")
+file(GLOB_RECURSE HEADERS "src/*.h")
+
+add_executable(FileExplorer ${SOURCES})
 target_link_libraries(FileExplorer PRIVATE imgui glfw ${OPENGL_gl_LIBRARY})
